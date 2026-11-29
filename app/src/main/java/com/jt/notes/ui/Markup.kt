@@ -312,8 +312,14 @@ enum class LinkKind { WEB, EMAIL, PHONE }
 
 data class DetectedLink(val kind: LinkKind, val text: String)
 
+private val DUE_MARKER = Regex(" @due\\(\\d{4}-\\d{2}-\\d{2}\\)")
+
+/** Checklist due dates are stored in the text as " @due(2026-11-29)". They are not phone numbers. */
+fun stripDueMarkers(text: String): String = text.replace(DUE_MARKER, "")
+
 /** Finds web addresses, email addresses and phone numbers in a note. */
-fun detectLinks(text: String): List<DetectedLink> {
+fun detectLinks(rawText: String): List<DetectedLink> {
+    val text = stripDueMarkers(rawText)
     if (text.isBlank()) return emptyList()
     val found = LinkedHashSet<DetectedLink>()
     val emails = Patterns.EMAIL_ADDRESS.toRegex().findAll(text).map { it.value }.toList()
