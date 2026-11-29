@@ -1575,8 +1575,15 @@ private fun ColorDot(index: Int, selected: Boolean, onClick: () -> Unit) {
                     modifier = Modifier.size(20.dp),
                 )
             } else {
-                // Always the light tint, so the choices stay readable on the dark bar.
-                Box(Modifier.size(22.dp).clip(CircleShape).background(NoteColors[index].first))
+                // The exact color the note will turn into, with a thin ring so dark tints show on the bar.
+                val tint = if (p.dark) NoteColors[index].second else NoteColors[index].first
+                Box(
+                    Modifier
+                        .size(24.dp)
+                        .clip(CircleShape)
+                        .background(tint)
+                        .border(1.dp, p.onBar.copy(alpha = 0.45f), CircleShape),
+                )
             }
         }
     }

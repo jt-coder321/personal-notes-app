@@ -79,6 +79,7 @@ class ThemeSpec(val id: String, val name: String, val palette: Palette?)
 object Themes {
     private fun c(v: Long) = Color(v)
     val classicPreview = LightPalette
+    val classicDarkPreview = DarkPalette
     val all: List<ThemeSpec> = listOf(
         ThemeSpec("classic", "Classic (follows phone)", null),
         ThemeSpec("aurora", "Aurora glass", Palette(c(0xFF11143A), c(0xFF1F2354), c(0xFFFFFFFF), c(0xFFB9C0E6), c(0xFF7DF9FF), c(0xFF2A2F6B), c(0xFFFFFFFF), c(0xFFB9C0E6), true,
@@ -207,13 +208,13 @@ fun NotesTheme(themeId: String = "classic", content: @Composable () -> Unit) {
 /** Note background choices as (light theme, dark theme). Index 0 means "no color". */
 val NoteColors: List<Pair<Color, Color>> = listOf(
     Color.Unspecified to Color.Unspecified,
-    Color(0xFFFFE8A3) to Color(0xFF3A2F0B), // sun
-    Color(0xFFCFEFD9) to Color(0xFF12301F), // mint
-    Color(0xFFD6E4FF) to Color(0xFF16264A), // sky
-    Color(0xFFFFD9E2) to Color(0xFF3D1422), // rose
-    Color(0xFFFFDCC7) to Color(0xFF3D2010), // peach
-    Color(0xFFE6DCFF) to Color(0xFF251A47), // lilac
-    Color(0xFFC9EEF0) to Color(0xFF0F2E31), // teal
+    Color(0xFFFFE8A3) to Color(0xFF5A4A12), // sun
+    Color(0xFFCFEFD9) to Color(0xFF1F5A3A), // mint
+    Color(0xFFD6E4FF) to Color(0xFF23477F), // sky
+    Color(0xFFFFD9E2) to Color(0xFF6B2A41), // rose
+    Color(0xFFFFDCC7) to Color(0xFF6B3F1F), // peach
+    Color(0xFFE6DCFF) to Color(0xFF45337F), // lilac
+    Color(0xFFC9EEF0) to Color(0xFF1B5558), // teal
 )
 
 /** The background for a note color index, or null when the note has no color. */
