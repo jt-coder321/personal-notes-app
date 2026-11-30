@@ -59,6 +59,7 @@
             </intent-filter>
         </receiver>
         <receiver android:name=".PinnedNoteReceiver" android:exported="false" />
+        <receiver android:name=".QuickAddReceiver" android:exported="false" />
 
         <service
             android:name=".NoteTileService"

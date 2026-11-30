@@ -206,6 +206,7 @@ class ReminderReceiver : BroadcastReceiver() {
                     Intent.ACTION_BOOT_COMPLETED -> {
                         Reminders.rescheduleAll(app)
                         PinnedNote.restoreAfterBoot(app)
+                        QuickAdd.restoreAfterBoot(app)
                     }
                 }
             } finally {

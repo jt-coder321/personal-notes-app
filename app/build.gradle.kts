@@ -51,6 +51,8 @@ android {
     kotlinOptions {
         jvmTarget = "17"
         freeCompilerArgs += listOf(
+            // The speech library is built with a newer Kotlin than this project.
+            "-Xskip-metadata-version-check",
             "-opt-in=androidx.compose.material3.ExperimentalMaterial3Api",
             "-opt-in=androidx.compose.foundation.ExperimentalFoundationApi",
             "-opt-in=androidx.compose.foundation.layout.ExperimentalLayoutApi",
@@ -83,6 +85,8 @@ dependencies {
     // OCR scan: the model downloads through Google Play services on first use,
     // so the app itself stays small (about 260 KB for the client).
     implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.2")
+    // Voice clip transcription: alpha API that runs through the AICore app.
+    implementation("com.google.mlkit:genai-speech-recognition:1.0.0-alpha2")
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation(platform("androidx.compose:compose-bom:2024.12.01"))
