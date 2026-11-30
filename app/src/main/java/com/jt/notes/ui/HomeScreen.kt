@@ -64,6 +64,7 @@ import com.jt.notes.Filter
 import com.jt.notes.MainActivity
 import com.jt.notes.NoteItem
 import com.jt.notes.NotesViewModel
+import com.jt.notes.QuickAdd
 import com.jt.notes.Sort
 import com.jt.notes.data.LinkPreview
 import com.jt.notes.data.LinkPreviews
@@ -375,6 +376,15 @@ fun HomeScreen(
                                     }
                                     MenuRow("Today's note", Icons.Outlined.Today) {
                                         menuOpen = false; vm.openDailyNote()
+                                    }
+                                    var quickAddOn by remember { mutableStateOf(QuickAdd.isEnabled(context)) }
+                                    MenuRow(
+                                        if (quickAddOn) "Turn off quick-add notification" else "Quick-add notification",
+                                        Icons.Outlined.Notifications,
+                                    ) {
+                                        menuOpen = false
+                                        if (quickAddOn) QuickAdd.disable(context) else QuickAdd.enable(context)
+                                        quickAddOn = !quickAddOn
                                     }
                                 }
                                 HorizontalDivider()

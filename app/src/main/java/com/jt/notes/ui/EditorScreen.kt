@@ -354,6 +354,34 @@ fun EditorScreen(vm: NotesViewModel, noteId: Long, embedded: Boolean, onClose: (
         }
     }
 
+    var transcribingId by remember { mutableStateOf<Long?>(null) }
+
+    /** Turns a recorded clip into text and adds it to the note like dictation does. */
+    fun transcribeClip(clip: com.jt.notes.data.AudioClip) {
+        if (transcribingId != null) return
+        transcribingId = clip.id
+        toast("Transcribing, this can take a moment")
+        scope.launch {
+            val result = com.jt.notes.data.Transcriber.transcribe(AudioClips.file(context, clip.fileName))
+            transcribingId = null
+            when (result) {
+                is com.jt.notes.data.Transcript.Failed -> toast(result.reason)
+                is com.jt.notes.data.Transcript.Text -> {
+                    val spoken = result.text
+                    val current = latest
+                    if (current.isChecklist) {
+                        val items = parseItems(current.body).filter { it.text.isNotBlank() } + CheckItem(spoken, false)
+                        edit(current.copy(body = itemsToBody(items)))
+                    } else {
+                        val joined = if (current.body.isBlank()) spoken else current.body.trimEnd() + "\n" + spoken
+                        replaceContent(current.copy(body = joined))
+                    }
+                    toast("Transcript added to the note")
+                }
+            }
+        }
+    }
+
     fun startRecording() {
         player.stop()
         playingId = null
@@ -1017,6 +1045,12 @@ fun EditorScreen(vm: NotesViewModel, noteId: Long, embedded: Boolean, onClose: (
                                     modifier = Modifier.weight(1f),
                                 )
                                 Text(formatDuration(clip.durationMs), style = MaterialTheme.typography.labelMedium)
+                                IconButton(
+                                    onClick = { transcribeClip(clip) },
+                                    enabled = transcribingId == null,
+                                ) {
+                                    Icon(Icons.Outlined.Subject, contentDescription = "Transcribe voice note")
+                                }
                                 IconButton(onClick = {
                                     if (playingId == clip.id) {
                                         player.stop()
