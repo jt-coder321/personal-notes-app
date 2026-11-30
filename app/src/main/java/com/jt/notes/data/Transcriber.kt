@@ -36,7 +36,7 @@ object Transcriber {
                 }
                 if (status == FeatureStatus.DOWNLOADABLE || status == FeatureStatus.DOWNLOADING) {
                     var failed = false
-                    recognizer.download.collect { s ->
+                    recognizer.download().collect { s ->
                         if (s is DownloadStatus.DownloadFailed) failed = true
                     }
                     if (failed) return Transcript.Failed("The speech model could not be downloaded")
